@@ -4,7 +4,7 @@
 
 ## 在线体验
 
-**待发布。** 本发布包的交互演示用独立模拟数据启动。报告中的数值、图表和下列截图来自真实 Olist 历史数据。
+在线体验：👉 [Olist 电商运营分析工作台](https://ikiki0704.github.io/olist-operations-dashboard/)
 
 ## 两份核心报告
 
