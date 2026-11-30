@@ -5,6 +5,7 @@
 ## 在线体验
 
 在线体验：👉 [Olist 电商运营分析工作台](https://ikiki0704.github.io/olist-operations-dashboard/)
+在线演示使用独立模拟数据。真实 Olist 分析结果见下方两份报告。
 
 ## 两份核心报告
 
