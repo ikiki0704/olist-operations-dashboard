@@ -1,18 +1,19 @@
 # Olist 电商运营分析工作台｜履约异常与客户体验
 
-基于 Olist 巴西电商历史订单，先定位经营波动，再分解履约异常，最后把评价和地区影响量用于确定排查优先级。项目将一套可复核的 SQL 分析转化为 V2 工作台，适合运营复盘、路线下钻和导入同结构数据。
+项目分析了 Olist 巴西电商历史订单中的经营波动、承诺送达偏差与客户评价，识别出值得优先排查的州和配送路线。已发布的 V2 工作台将 SQL 分析方法转化为可交互的月度复盘、履约下钻和双 CSV 导入。
 
 ## 在线体验
 
-在线体验：👉 [Olist 电商运营分析工作台](https://ikiki0704.github.io/olist-operations-dashboard/)
-在线演示使用独立模拟数据，真实 Olist 分析结果见下方两份报告。
+**[打开已发布的 V2 工作台](https://ikiki0704.github.io/olist-operations-dashboard/)**
+
+在线工作台默认使用独立模拟数据，支持月度归因、履约监控、体验诊断和本地 CSV 导入。两份报告中的业务结论、分析图表和界面截图使用真实 Olist 历史数据。
 
 ## 两份核心报告
 
 | 作品 | 阅读重点 |
 | --- | --- |
-| [业务数据分析报告](reports/business_analysis_report.md) | 从样本、指标与异常开始，说明为什么下钻、证据支持什么，以及如何制定运营验证方案 |
-| [产品设计与实现报告](reports/product_design_report.md) | 四页真实界面、三个重点功能的产品规格、V1→V2 取舍与验收 |
+| [业务数据分析报告](reports/business_analysis_report.md) | 梳理分析口径、异常下钻、重点路线和待验证的运营策略 |
+| [产品设计与实现报告](reports/product_design_report.md) | 记录四页界面、三个核心功能、V1 到 V2 的迭代及上线验收 |
 
 ## 数据规模与三项发现
 
@@ -39,7 +40,7 @@
 
 ## V1 到 V2
 
-V1 用三个页面验证筛选与 SQL 对账。体验后将固定的经营拆解扩展到任意可比月份，增加双 CSV 导入，风险页提供历史、动态和自定义基准及最小样本提示。当前诊断随顶部条件变化，历史案例单独呈现。真实本地版本通过 **15 组 Edge 测试**，记录 0 条浏览器错误。[测试日志](docs/web_dashboard_test_log.md)
+V1 用三个页面验证筛选与 SQL 对账。体验后将固定的经营拆解扩展到任意可比月份，增加双 CSV 导入，风险页提供历史、动态和自定义基准及最小样本提示。当前诊断随顶部条件变化，历史案例单独呈现。本地真实数据版本通过 **15 组 Edge 检查**，线上演示及仓库展示通过 **5 组 Edge 检查**，两次均记录 0 条浏览器错误。[测试日志](docs/web_dashboard_test_log.md)
 
 ## 项目结构与技术流程
 
@@ -79,11 +80,11 @@ python -X utf8 dashboard/web/prepare_data.py
 
 连接已配置的项目分析库时，可用 `--mysql-arg=--login-path=olist` 替换 `--isolated`。这两步使用专用库 `olist_portfolio`、`olist_portfolio_bi`，会重建其项目暂存表。[网页运行及 CSV 契约](dashboard/web/README.md)
 
-GitHub Pages 使用手动工作流，在构建时重新生成模拟数据，仅上传 `dashboard/web/dist`。[工作流](.github/workflows/pages.yml)
+已发布的 GitHub Pages 版本由手动工作流构建。部署时独立生成模拟快照，发布目录为 `dashboard/web/dist`。[工作流](.github/workflows/pages.yml)、[成功部署记录](https://github.com/ikiki0704/olist-operations-dashboard/actions/runs/46345696946)
 
 ## 数据来源、许可与项目边界
 
-来源为 **Brazilian E-Commerce Public Dataset by Olist**。数据卡标注 **CC BY-NC-SA 4.0**。本项目进行了清洗、建模、聚合和可视化，发布前需核对署名、非商业使用、相同方式共享等条款如何适用，代码授权另行确认。[Olist 数据卡](https://www.kaggle.com/olistbr/brazilian-ecommerce)、[许可](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+来源为 **Brazilian E-Commerce Public Dataset by Olist**。数据卡标注 **CC BY-NC-SA 4.0**。本项目清洗、建模并聚合了源数据，公开仓库展示聚合结果、图表和截图。完整记录和真实网页快照保留在本地。复用材料时适用的署名、非商业使用和相同方式共享要求见许可文本，项目代码的授权范围单独确定。[Olist 数据卡](https://www.kaggle.com/olistbr/brazilian-ecommerce)、[许可](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 这是个人实践。本人参与问题定义、口径讨论、分析审核、产品需求和体验反馈，Codex 辅助实现、运行与测试。数据是历史快照，缺少营销和逐站物流信息，评分对应整笔订单。结果用于提出排查和验证方向，项目未实施业务策略或测量提升。
 
