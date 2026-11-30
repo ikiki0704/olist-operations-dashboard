@@ -1,0 +1,7 @@
+﻿customer_state,promise_group,common_valid_orders,rated_orders,approval_days,preparation_days,transit_days,average_score,bad_pct
+MG,late,517,503,0.482,6.121,24.588,2.3519,59.2445
+MG,on_time,10635,10581,0.387,2.676,8.056,4.2793,9.4698
+RJ,late,1492,1453,0.426,4.789,32.741,1.9140,73.0902
+RJ,on_time,10679,10581,0.354,2.664,9.191,4.2441,10.8969
+SP,late,1810,1776,0.546,7.177,17.471,2.5450,54.4482
+SP,on_time,37999,37808,0.369,2.577,5.052,4.3243,8.6331

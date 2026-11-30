@@ -1,0 +1,10 @@
+﻿delivery_group,stage_number,stage_name,cohort_orders,stage_valid_orders,independent_mean_days,common_valid_orders,common_mean_days,common_duration_share_pct
+all_delivered,1,approval,96211,96197,0.427,94819,0.401,3.1816
+all_delivered,2,preparation,96211,94845,2.825,94819,2.823,22.4115
+all_delivered,3,transit,96211,96018,9.344,94819,9.374,74.4069
+late,1,approval,6531,6531,0.511,6506,0.501,1.4760
+late,2,preparation,6531,6506,5.552,6506,5.552,16.3583
+late,3,transit,6531,6528,27.899,6506,27.885,82.1657
+on_time,1,approval,89672,89658,0.421,88313,0.393,3.5684
+on_time,2,preparation,89672,88332,2.624,88313,2.622,23.7841
+on_time,3,transit,89672,89490,7.991,88313,8.010,72.6475

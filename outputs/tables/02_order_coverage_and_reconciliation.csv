@@ -1,0 +1,9 @@
+﻿order_status,orders,orders_without_items,orders_without_payments,orders_without_reviews,item_rows,payment_rows,merchandise_amount,freight_amount,payment_amount,orders_comparable,orders_value_mismatch,orders_mismatch_over_cent,max_abs_gap
+delivered,96478,0,1,646,110197,100756,13221498.11,2198275.64,15422461.77,96477,569,299,182.81
+shipped,1107,1,0,75,1185,1166,150727.44,26401.90,177213.96,1106,4,2,5.99
+canceled,625,164,0,20,542,664,95235.27,10650.45,143255.60,461,2,2,25.12
+unavailable,609,603,0,14,7,649,2007.69,132.80,126479.51,6,0,0,0.00
+invoiced,314,2,0,5,359,325,61526.37,7462.38,69137.99,312,1,0,0.01
+processing,301,0,0,6,357,319,60439.22,8954.89,69394.11,301,0,0,0.00
+created,5,5,0,2,0,5,0.00,0.00,688.10,0,0,0,
+approved,2,0,0,0,3,2,209.60,31.48,241.08,2,0,0,0.00

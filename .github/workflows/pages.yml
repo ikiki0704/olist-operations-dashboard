@@ -1,0 +1,53 @@
+name: GitHub Pages 模拟数据演示
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: 生成独立模拟数据
+        run: python3 scripts/generate_pages_demo.py
+      - name: 核对部署文件范围与数据标记
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          site = Path("dashboard/web/dist")
+          files = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()}
+          expected = {
+              "index.html", "styles.css", "app.js", "charts.js", "diagnostics.js",
+              "import-data.js", "metrics.js", "views.js", "worker.js", "data/analysis.json",
+          }
+          if files != expected or any(p.is_symlink() for p in site.rglob("*")):
+              raise SystemExit("静态发布目录与文件白名单不一致")
+          data = json.loads((site / "data/analysis.json").read_text(encoding="utf-8"))
+          if data.get("source") != "demo":
+              raise SystemExit("发布快照缺少模拟数据标记")
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dashboard/web/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,15 @@
+﻿check_name,observed,expected
+timing_order_rows,99441,99441
+timing_unique_order_ids,99441,99441
+category_product_rows,32951,32951
+category_unique_product_ids,32951,32951
+review_unique_orders,98673,98673
+matched_reviewed_order_count,98673,98673
+review_not_latest_answer,0,0
+selected_score_outside_1_to_5,0,0
+categories_without_label,0,0
+negative_exported_duration,0,0
+delivered_metrics_for_other_status,0,0
+days_vs_estimate_without_delivery,0,0
+item_count_after_category_join,112650,112650
+item_price_cents_after_category_join,1359164370,1359164370

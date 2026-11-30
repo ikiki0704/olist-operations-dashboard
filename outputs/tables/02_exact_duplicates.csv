@@ -1,0 +1,10 @@
+﻿table_name,duplicate_groups,rows_in_duplicate_groups,excess_rows
+customers,0,0,0
+geolocation,128174,390005,261831
+orders,0,0,0
+order_items,0,0,0
+order_payments,0,0,0
+order_reviews,0,0,0
+products,0,0,0
+sellers,0,0,0
+category_translation,0,0,0

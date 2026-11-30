@@ -1,0 +1,5 @@
+﻿sample_group,orders,rated_orders,clean_rated_orders,suspect_rated_orders,coverage_pct,clean_coverage_pct,average_score,clean_average_score,good_pct,clean_good_pct,bad_pct,clean_bad_pct
+full_period,99441,98673,98612,61,99.2277,99.1663,4.0864,4.0876,77.0687,77.1052,14.6889,14.6574
+main_late,6531,6378,6378,0,97.6573,97.6573,2.2706,2.2706,26.7012,26.7012,62.4177,62.4177
+main_on_time,89672,89182,89179,3,99.4536,99.4502,4.2912,4.2912,82.6781,82.6809,9.2474,9.2455
+main_window,99092,98330,98289,41,99.2310,99.1896,4.0886,4.0894,77.1260,77.1500,14.6263,14.6079

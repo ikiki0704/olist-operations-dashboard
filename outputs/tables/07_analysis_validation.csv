@@ -1,0 +1,11 @@
+﻿check_name,observed,expected
+main_window_months,20,20
+monthly_source_order_count,99092,99092
+monthly_business_order_count,96211,96211
+monthly_item_merchandise_cents,1318102713,1318102713
+monthly_promise_orders,96203,96203
+monthly_late_orders,6531,6531
+promise_rated_scope,95560,95560
+wrong_strata_threshold,0,0
+route_without_distinct_item_order,98666,98666
+rating_timing_flags_without_review,0,0

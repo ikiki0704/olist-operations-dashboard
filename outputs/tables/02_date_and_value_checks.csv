@@ -1,0 +1,11 @@
+﻿check_name,affected_rows
+estimated_non_midnight,0
+review_score_outside_1_to_5,0
+review_answer_before_creation,0
+review_blank_message_with_valid_score,58256
+product_weight_zero,4
+geo_lat_outside_range,0
+geo_lng_outside_range,0
+customer_zip_leading_zero,23995
+geo_zip_leading_zero,245733
+seller_ship_deadline_before_purchase,0

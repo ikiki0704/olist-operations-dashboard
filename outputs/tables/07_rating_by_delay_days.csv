@@ -1,0 +1,6 @@
+﻿delay_band,delay_group,promise_valid_orders,rated_orders,review_coverage_pct,average_score,bad_review_orders,bad_pct
+0,on_time,89672,89182,99.4536,4.2912,8247,9.2474
+1,late_1_to_3,1869,1851,99.0369,3.2907,595,32.1448
+2,late_4_to_7,1802,1748,97.0033,2.1030,1183,67.6773
+3,late_8_to_14,1478,1446,97.8349,1.6708,1159,80.1521
+4,late_15_plus,1382,1333,96.4544,1.7247,1044,78.3196

@@ -1,0 +1,3 @@
+﻿window_scope,all_status_orders,business_orders,buying_customers,merchandise_amount,business_freight_amount,business_payment_amount,business_orders_without_payments,amount_per_customer,amount_per_order,orders_per_customer
+full_period,99441,96478,93358,13221498.11,2198275.64,15422461.77,1,141.62,137.04,1.0334
+main_window,99092,96211,93104,13181027.13,2192092.88,15375875.44,0,141.57,137.00,1.0334

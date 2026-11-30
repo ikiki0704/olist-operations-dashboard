@@ -1,0 +1,7 @@
+﻿window_scope,review_grain,review_rows,reviewed_orders,created_before_purchase_day_rows,answered_before_purchase_rows,answered_before_creation_rows,same_day_creation_precedes_clock_rows,creation_non_midnight_rows,suspect_reviewed_orders
+full_period,raw_review,99224,98673,64,63,0,10,85,64
+full_period,representative,98673,98673,61,60,0,10,84,61
+main_window,raw_review,98879,98330,44,43,0,10,84,44
+main_window,representative,98330,98330,41,40,0,10,83,41
+main_window_delivered,raw_review,96095,95568,6,6,0,0,80,6
+main_window_delivered,representative,95568,95568,3,3,0,0,79,3

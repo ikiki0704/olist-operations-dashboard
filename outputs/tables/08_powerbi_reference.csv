@@ -1,0 +1,3 @@
+﻿period_scope,orders,business_orders,buying_customers,merchandise_amount,delivered_orders,valid_delivery,valid_promise,late_orders,mean_delivery_days,common_stage_orders,deliveries_at_least_30_days,rated_orders,bad_orders,good_orders,delivered_pct,late_pct,p90_delivery_days,bad_pct
+full_period,99441,96478,93358,13221498.11,96478,96470,96470,6534,12.558217,95082,4550,98673,14494,76046,97.0203,6.7731,23.096296,14.6889
+main_window,99092,96211,93104,13181027.13,96211,96203,96203,6531,12.538461,94819,4502,98330,14382,75838,97.0926,6.7888,23.064213,14.6263

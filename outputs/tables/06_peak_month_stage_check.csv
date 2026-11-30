@@ -1,0 +1,4 @@
+﻿purchase_month,promise_valid_orders,late_orders,late_pct,mean_promised_calendar_days,mean_actual_calendar_days,common_valid_orders,common_approval_days,common_preparation_days,common_transit_days
+2018-02-01,6555,926,14.1266,25.164,16.873,6543,0.400,3.166,13.389
+2018-03-01,7003,1328,18.9633,22.665,16.238,7001,0.355,2.979,12.970
+2018-04-01,6798,306,4.5013,24.315,11.419,6409,0.490,2.386,8.755

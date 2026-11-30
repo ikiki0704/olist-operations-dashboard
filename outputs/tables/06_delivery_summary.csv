@@ -1,0 +1,3 @@
+﻿window_scope,all_status_orders,delivered_orders,delivery_valid_orders,promise_valid_orders,late_orders,delivery_pct,late_pct,mean_days,median_days,p75_days,p90_days,p95_days
+full_period,99441,96478,96470,96470,6534,97.0203,6.7731,12.558,10.217,15.720,23.096,29.274
+main_window,99092,96211,96203,96203,6531,97.0926,6.7888,12.538,10.210,15.683,23.064,29.216

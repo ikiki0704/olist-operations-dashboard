@@ -1,0 +1,16 @@
+﻿check_name,observed,expected
+order_rows_preserved,99441,99441
+unique_order_ids,99441,99441
+unique_item_keys,112650,112650
+unmatched_item_orders,0,0
+main_window_orders,99092,99092
+merchandise_cents_preserved,1359164370,1359164370
+delivery_days_valid_orders,96470,96470
+actual_calendar_valid_orders,96470,96470
+duration_null_or_value_mismatch,0,0
+calendar_buffer_mismatch,0,0
+promise_group_ineligible_rows,0,0
+unknown_delay_or_promise_group,0,0
+same_day_is_on_time,0,0
+review_flags_blank_or_invalid,0,0
+route_missing_or_no_items_mismatch,0,0

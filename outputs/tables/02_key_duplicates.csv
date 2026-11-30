@@ -1,0 +1,14 @@
+﻿table_name,key_fields,distinct_keys,duplicate_groups,rows_in_duplicate_groups,excess_rows,max_rows_per_key,null_key_rows
+customers,customer_id,99441,0,0,0,1,0
+customers,customer_unique_id,96096,2997,6342,3345,17,0
+geolocation,geolocation_zip_code_prefix,19015,17972,999120,981148,1146,0
+orders,order_id,99441,0,0,0,1,0
+orders,customer_id,99441,0,0,0,1,0
+order_items,"order_id, order_item_id",112650,0,0,0,1,0
+order_payments,"order_id, payment_sequential",103886,0,0,0,1,0
+order_reviews,review_id,98410,789,1603,814,3,0
+order_reviews,"order_id, review_id",99224,0,0,0,1,0
+order_reviews,order_id,98673,547,1098,551,3,0
+products,product_id,32951,0,0,0,1,0
+sellers,seller_id,3095,0,0,0,1,0
+category_translation,product_category_name,71,0,0,0,1,0

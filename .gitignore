@@ -1,0 +1,22 @@
+.mysql-work/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log
+*.tmp
+*.sqlite
+*.sqlite3
+*.db
+
+# 本地记录级数据与需要许可复核的明细快照
+data/raw/*.csv
+data/cleaned/*.csv
+dashboard/powerbi/data/*.csv
+dashboard/web/dist/data/analysis.json
+outputs/tables/02_shipping_deadline_tail.csv
+outputs/tables/06_delivery_by_category_seller.csv
+
+# 个人面试笔记留在本地
+docs/project_understanding.md
+

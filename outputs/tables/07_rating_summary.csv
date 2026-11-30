@@ -1,0 +1,4 @@
+﻿window_scope,orders,rated_orders,review_coverage_pct,average_score,good_orders,bad_orders,good_pct,bad_pct
+full_period,99441,98673,99.2277,4.0864,76046,14494,77.0687,14.6889
+main_window,99092,98330,99.2310,4.0886,75838,14382,77.1260,14.6263
+main_window_delivered,96211,95568,99.3317,4.1563,75444,12229,78.9427,12.7961

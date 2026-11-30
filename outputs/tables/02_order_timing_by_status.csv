@@ -1,0 +1,9 @@
+﻿order_status,orders,missing_approval,missing_carrier,missing_delivery,missing_estimate,approval_before_purchase,carrier_before_approval,delivery_before_carrier,carrier_before_purchase,delivery_before_purchase,delivery_before_approval,estimate_before_purchase_day,delivered_missing_customer_date,non_delivered_has_customer_date,after_estimate_timestamp,after_estimate_day
+delivered,96478,14,2,8,0,0,1350,23,165,0,61,0,8,0,7826,6534
+shipped,1107,0,0,1107,0,0,9,0,1,0,0,0,0,0,0,0
+canceled,625,141,550,619,0,0,0,0,0,0,0,0,0,6,1,1
+unavailable,609,0,609,609,0,0,0,0,0,0,0,0,0,0,0,0
+invoiced,314,0,314,314,0,0,0,0,0,0,0,0,0,0,0,0
+processing,301,0,301,301,0,0,0,0,0,0,0,0,0,0,0,0
+created,5,5,5,5,0,0,0,0,0,0,0,0,0,0,0,0
+approved,2,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0

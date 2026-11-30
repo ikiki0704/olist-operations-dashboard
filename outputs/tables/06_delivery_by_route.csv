@@ -1,0 +1,5 @@
+﻿route_group,all_status_orders,delivered_orders,promise_valid_orders,late_orders,delivery_valid_orders,mean_days,mean_promised_calendar_days,late_pct,contribution_pct
+all_cross_state,62854,61471,61468,4968,61468,15.150447311375807707232188,27.747624780374,8.0823,76.0680
+all_same_state,35253,34494,34489,1562,34489,7.923814860656054587452998,18.107135608455,4.5290,23.9167
+mixed,246,246,246,1,246,6.851232074299909665763322,25.130081300813,0.4065,0.0153
+no_items,739,0,0,0,0,,,,0.0000
