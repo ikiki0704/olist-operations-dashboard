@@ -12,9 +12,12 @@ flowchart LR
     D --> E["经营、履约、评价 SQL"]
     E --> F["聚合 CSV、图表与业务报告"]
     D --> G["BI 字段 + 明细 JSON"]
-    G --> H["Web Worker 内重算"]
+    G --> H["本地 Web Worker 内重算"]
     I["本地双 CSV 校验"] --> H
     H --> J["HTML、CSS、SVG 实时展示"]
+    K["独立生成的模拟 JSON"] --> L["GitHub Pages 静态站点"]
+    L --> M["同一套 Worker 与页面逻辑"]
+    I --> M
 ```
 
 Python 负责读取文件、保护类型、调用 MySQL CLI 和发布导出结果。MySQL 负责按粒度聚合、窗口计算、时间规则与校验。浏览器在已建模快照内按选择重新计算。工作台无需直接连接数据库。Power BI 衍生表是网页导出的上游之一，分析口径来自相同模型。[执行入口](../scripts/run_analysis.py)、[BI 导出](../scripts/build_powerbi_data.py)、[网页打包](../dashboard/web/prepare_data.py)
@@ -49,9 +52,9 @@ Python 负责读取文件、保护类型、调用 MySQL CLI 和发布导出结�
 | [页面模板](../dashboard/web/dist/views.js) 与 [SVG 图表](../dashboard/web/dist/charts.js) | 将聚合值显示为表格、趋势、瀑布及气泡图 |
 | [导入](../dashboard/web/dist/import-data.js) 与 [诊断规则](../dashboard/web/dist/diagnostics.js) | 校验两表后原子切换，按有效分母和最小样本量触发提示 |
 
-**例一｜选 2018-02 至 03 和 RJ。** Worker 用 RJ 子集生成州内指标和路线表，另用同月份、同路线的全州订单算参照。选择 RJ 后，2,254 笔平台延迟和 13,558 笔有效承诺仍用于动态基准 16.6249%，RJ 的 597 笔延迟作为分子计算州贡献。风险与评分各用其有效分母。零分母留空，相邻期间不足或分组样本不足时提示，不自动升入优先级。[实测记录](web_dashboard_test_log.md)
+**真实 Olist 对账｜2018 年 2 至 3 月、RJ 州。** Worker 用 RJ 子集生成州内指标和路线表，另用同月份、同路线的全州订单算参照。选择 RJ 后，2,254 笔平台延迟和 13,558 笔有效承诺仍用于动态基准 16.6249%，RJ 的 597 笔延迟作为分子计算州贡献。风险与评分各用其有效分母。零分母留空，相邻期间不足或分组样本不足时提示，不自动升入优先级。[实测记录](web_dashboard_test_log.md)
 
-**例二｜用户导入两份 CSV。** Worker 解析 UTF-8，检查列、类型、订单键、明细键和关联，再对账逐单金额、路线和标记。通过后以新模型重建月份、州、路线与品类，清空旧缓存。若任一项失败保留前一模型。文件只在标签页内存处理。浏览器验证以独立 10 笔订单、9 条明细测试源覆盖失败、恢复与刷新，全量原分析 CSV 使用同一解析器在 Node.js 核验。[CSV 契约](../dashboard/web/README.md)
+**浏览器导入｜双 CSV 校验与切换。** Worker 解析 UTF-8，检查列、类型、订单键、明细键和关联，再对账逐单金额、路线和标记。通过后以新模型重建月份、州、路线与品类，清空旧缓存。若任一项失败保留前一模型。文件只在标签页内存处理。浏览器验证以独立 10 笔订单、9 条明细测试源覆盖失败、恢复与刷新，全量原分析 CSV 使用同一解析器在 Node.js 核验。[CSV 契约](../dashboard/web/README.md)
 
 ## 验证与交付边界
 
@@ -61,8 +64,8 @@ Python 负责读取文件、保护类型、调用 MySQL CLI 和发布导出结�
 | 模型 | 主键、关联行数、逐单金额及有效标记。21 项模型断言 |
 | SQL 业务与 BI | 业务 10 项、BI 15 项，包含聚合、分母与衍生字段对账 |
 | 真实本地网页 | Edge 15 组检查，覆盖业务数值和操作路径，记录 0 条浏览器错误 |
-| Pages 候选包 | 只使用 `dist` 的静态文件。公开模拟默认数据与真实分析快照采用独立来源和标识 |
+| 线上 GitHub Pages | 使用 `dist` 内的静态文件与独立模拟快照。Edge 完成线上交互和仓库展示共 5 组检查，记录 0 条浏览器错误 |
 
 证据见[清洗](../outputs/tables/03_cleaning_validation.csv)、[模型](../outputs/tables/04_model_validation.csv)、[业务](../outputs/tables/07_analysis_validation.csv)、[BI](../outputs/tables/08_powerbi_validation.csv)与[浏览器测试](web_dashboard_test_log.md)。
 
-数据按历史购买月汇总，州级路线描述的是客户州与商家州的关系。真实订单资格和两种粒度保留原口径，阈值用于运营分组。公开模拟页的指标只能演示交互。正式静态部署及授权检查是发布前事项。
+已上线的工作流在构建时生成模拟 JSON，通过目录白名单检查后发布 `dashboard/web/dist`。真实订单分析和 SQL 对账使用本地快照，业务口径见指标字典。州级路线表示客户州与商家州的关系，阈值用于运营排查提示。[在线工作台](https://ikiki0704.github.io/olist-operations-dashboard/)、[部署记录](https://github.com/ikiki0704/olist-operations-dashboard/actions/runs/46345696946)

@@ -1,15 +1,17 @@
 # Olist 电商运营分析工作台 V2
 
+已发布版本默认加载独立模拟数据。本地版本可生成同一份模拟快照，也可使用本地真实 Olist 分析表进行 SQL 对账。[在线工作台](https://ikiki0704.github.io/olist-operations-dashboard/)、[测试记录](../../docs/web_dashboard_test_log.md)
+
 ## 本地运行
 
-从发布副本根目录生成独立模拟数据并启动静态文件服务。生成命令会替换当前启动快照。
+从仓库根目录生成独立模拟数据并启动静态文件服务。生成命令会替换当前启动快照。
 
 ```powershell
 python -X utf8 scripts/generate_pages_demo.py
 python -m http.server 8000 --bind 127.0.0.1 --directory dashboard/web/dist
 ```
 
-在浏览器打开 [本地工作台](http://127.0.0.1:8000/) 。通过 HTTP 加载 JavaScript 模块、Web Worker 和明细数据。服务只发送静态文件。
+在浏览器打开[本地工作台](http://127.0.0.1:8000/)。通过 HTTP 加载 JavaScript 模块、Web Worker 和明细数据。服务只发送静态文件。
 
 如已在本地按根目录 README 生成或更新真实分析表，用以下命令切换至真实 Olist 数据。
 
@@ -30,7 +32,7 @@ python -X utf8 dashboard/web/prepare_data.py
 
 ## 数据管理与 CSV 契约
 
-可以直接使用本项目的 `order_analysis_bi.csv`（本地生成，见[复现说明](../../data/README.md)） 和 `item_analysis.csv`（本地生成，见[复现说明](../../data/README.md)），也可下载数据管理页的表头模板。两张表分别选择或拖拽，随后点击「校验并切换数据」。文件按 UTF-8 与逗号分隔解析，允许 BOM、带引号的逗号字段、附加列和任意表头顺序。金额为 BRL，最多两位小数。
+数据管理页提供两份表头模板。本地生成的 `order_analysis_bi.csv` 和 `item_analysis.csv` 符合导入契约。两张表分别选择或拖拽，随后点击「校验并切换数据」。文件按 UTF-8 与逗号分隔解析，允许 BOM、带引号的逗号字段、附加列和任意表头顺序。金额为 BRL，最多两位小数。[数据复现说明](../../data/README.md)
 
 | 表与字段 | 约束 |
 | --- | --- |
@@ -57,4 +59,4 @@ node dashboard/web/test_browser.mjs 'C:/Program Files (x86)/Microsoft/Edge/Appli
 
 测试启动只监听本机的临时静态服务和无界面浏览器，核对 SQL 结果、筛选和图表联动。浏览器需要能访问本机端口。
 
-在支持静态站点的托管平台上，将 `dashboard/web/dist/` 的内容作为站点根目录。资源使用相对路径，可放在项目子目录。Pages 工作流在构建时生成模拟快照并仅上传 `dist`。发布方式见[根目录 README](../../README.md)。[实际测试记录](../../docs/web_dashboard_test_log.md)
+已上线的 GitHub Pages 工作流在构建时生成模拟快照，发布范围为 `dashboard/web/dist/`。资源使用相对路径，首页和 Worker 已在 GitHub Pages 仓库子路径实测。[成功部署记录](https://github.com/ikiki0704/olist-operations-dashboard/actions/runs/46345696946)、[实际测试记录](../../docs/web_dashboard_test_log.md#github-pages-上线后的复核)
